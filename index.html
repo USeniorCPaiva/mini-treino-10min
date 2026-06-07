@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mini-Treino de 10 Minutos (Em Pé, Sem Impacto)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      padding: 20px;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    .autor {
+      text-align: center;
+      font-size: 18px;
+      color: #555;
+      margin: -10px 0 20px 0;
+      font-style: italic;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .exercise {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #eef7ff;
+      border-left: 4px solid #007acc;
+      border-radius: 4px;
+    }
+    .exercise h3 {
+      margin-top: 0;
+      color: #007acc;
+    }
+    .timing {
+      font-weight: bold;
+      color: #555;
+      margin-top: 8px;
+    }
+    .timer-box {
+      text-align: center;
+      margin: 20px 0;
+      padding: 20px;
+      background: #fff8e1;
+      border-radius: 6px;
+      border: 1px solid #ffd54f;
+    }
+    #tempo {
+      font-size: 48px;
+      font-weight: bold;
+      color: #d84315;
+    }
+    #estado {
+      font-size: 18px;
+      margin-top: 8px;
+      color: #555;
+    }
+    .btn {
+      margin: 10px 5px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-start {
+      background: #2e7d32;
+      color: #fff;
+    }
+    .btn-reset {
+      background: #c62828;
+      color: #fff;
+    }
+    .desc {
+      margin-top: 8px;
+      color: #666;
+      font-size: 14px;
+    }
+    .firma {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+      font-size: 16px;
+      color: #777;
+    }
+    .firma strong {
+      color: #007acc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Mini-Treino de 10 Minutos</h1>
+    <h2>(Em pé, sem impacto, para iniciantes e seniores)</h2>
+    <div class="autor">
+      Criado por <strong>Fernando Miranda</strong>
+    </div>
+
+    <div class="timer-box">
+      <div>Cronómetro</div>
+      <div id="tempo">00:00</div>
+      <div id="estado">Pronto para começar</div>
+      <div>
+        <button class="btn btn-start" onclick="comecarTreino()">Começar</button>
+        <button class="btn btn-reset" onclick="resetarTreino()">Reiniciar</button>
+      </div>
+      <div id="modo" style="margin-top:12px; font-weight:bold; color:#d84315; font-size:20px;"></div>
+    </div>
+
+    <h2>Ciclo de exercícios (repetir 2 vezes)</h2>
+    <p>
+      Cada exercício: <strong>40 segundos</strong> de movimento<br>
+      Entre exercícios: <strong>10 segundos</strong> de pausa leve
+    </p>
+
+    <div class="exercise">
+      <h3>1. Marcha em pé com contração do abdômen</h3>
+      <div class="desc">
+        Fica de pé, pés afastados na largura dos ombros. Contraí o abdômen e levanta alternadamente cada joelho até cerca da altura do umbigo, como uma marcha lenta. Mantém o tronco firme e ombros relaxados.
+      </div>
+      <div class="timing">Tempo: 40s de exercício</div>
+    </div>
+
+    <div class="exercise">
+      <h3>2. Rotação de tronco com braços abertos</h3>
+      <div class="desc">
+        Pés na largura dos ombros, braços abertos aos lados na altura do peito. Rota o tronco suavemente para a direita, volta ao centro, e depois para a esquerda, com o abdômen contraído.
+      </div>
+      <div class="timing">Tempo: 40s de exercício</div>
+    </div>
+
+    <div class="exercise">
+      <h3>3. Elevação de joelhos alternada (mais suave)</h3>
+      <div class="desc">
+        Fica de pé, costas reta, abdômen contraído. Levanta um joelho até a altura do umbigo, volta, e depois levanta o outro, de forma lenta e controlada.
+      </div>
+      <div class="timing">Tempo: 40s de exercício</div>
+    </div>
+
+    <div class="exercise">
+      <h3>4. Braços em cruz + respiração com contração</h3>
+      <div class="desc">
+        Braços esticados aos lados, na altura do peito (como um "T"). Respira fundo e, ao respirar, contraí o abdômen fortemente. Mantém a contração 3–4 segundos e liberta. Repete ao ritmo da respiração.
+      </div>
+      <div class="timing">Tempo: 40s de exercício</div>
+    </div>
+
+    <div class="exercise">
+      <h3>5. Passo lateral com leve rotação</h3>
+      <div class="desc">
+        Faz um passo lateral à direita, afastando o pé. Ao mesmo tempo, rota suavemente o tronco para a direita, com braços abertos. Volta ao centro e repete para a esquerda. Movimento fluido, sem impactos.
+      </div>
+      <div class="timing">Tempo: 40s de exercício</div>
+    </div>
+
+    <div class="exercise">
+      <h3>6. Marcha lenta com braços em frente</h3>
+      <div class="desc">
+        Marcha lentamente, trazendo os joelhos até cerca da metade da altura do umbigo. Braços esticados em frente, na altura do peito, como se empurrassem um objeto imaginário. Ao subir cada joelho, contraí um pouco mais o abdômen.
+      </div>
+      <div class="timing">Tempo: 40s de exercício</div>
+    </div>
+
+    <h2>Observações</h2>
+    <p>
+      - Repetir o ciclo completo <strong>duas vezes</strong> = 10 minutos<br>
+      - Se sentir dificuldade, pode reduzir o tempo de exercício (ex. 30s) e aumentar a pausa (ex. 15s)<br>
+      - Mantém a postura confortável, sem forçar a coluna ou as articulações
+    </p>
+
+    <div class="firma">
+      Treino criado por <strong>Fernando Miranda</strong><br>
+      <small>Universidade Sénior de Castelo de Paiva </small>
+    </div>
+  </div>
+
+  <script>
+    let tempoTotal = 0; // em segundos
+    let intervalo = null;
+    let emTreino = false;
+
+    const EXERCICIO_TEMP = 40;
+    const PAUSA_TEMP = 10;
+    const TOTAL_EXERCICIOS = 6;
+    const REPETICOES = 2;
+
+    function atualizarTempo() {
+      const minutos = Math.floor(tempoTotal / 60);
+      const segundos = tempoTotal % 60;
+      document.getElementById("tempo").textContent = 
+        `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+    }
+
+    function atualizarModo() {
+      const duracaoBloco = EXERCICIO_TEMP + PAUSA_TEMP; // 50s
+      const totalBlocos = TOTAL_EXERCICIOS * REPETICOES; // 12 blocos
+
+      const blocoAtual = Math.floor(tempoTotal / duracaoBloco);
+      const dentroBloco = tempoTotal % duracaoBloco;
+
+      if (blocoAtual >= totalBlocos) {
+        document.getElementById("modo").textContent = "Treino finalizado!";
+        document.getElementById("estado").textContent = "Boa trabalho!";
+        return;
+      }
+
+      if (dentroBloco < EXERCICIO_TEMP) {
+        const exercicioIndex = blocoAtual % TOTAL_EXERCICIOS;
+        const exercicios = [
+          "1. Marcha em pé com contração do abdômen",
+          "2. Rotação de tronco com braços abertos",
+          "3. Elevação de joelhos alternada (mais suave)",
+          "4. Braços em cruz + respiração com contração",
+          "5. Passo lateral com leve rotação",
+          "6. Marcha lenta com braços em frente"
+        ];
+
+        document.getElementById("modo").textContent = 
+          "Exercício: " + exercicios[exercicioIndex];
+        document.getElementById("estado").textContent = "Faz o movimento";
+      } else {
+        document.getElementById("modo").textContent = "Pausa leve";
+        document.getElementById("estado").textContent = "Respira e ajusta a postura";
+      }
+    }
+
+    function step() {
+      tempoTotal++;
+      atualizarTempo();
+      atualizarModo();
+
+      if (tempoTotal >= 600) {
+        clearInterval(intervalo);
+        emTreino = false;
+        document.getElementById("estado").textContent = "Treino finalizado!";
+        document.getElementById("modo").textContent = "Boa trabalho!";
+      }
+    }
+
+    function comecarTreino() {
+      if (!emTreino) {
+        emTreino = true;
+        intervalo = setInterval(step, 1000);
+        document.getElementById("estado").textContent = "Treino em curso";
+      }
+    }
+
+    function resetarTreino() {
+      clearInterval(intervalo);
+      emTreino = false;
+      tempoTotal = 0;
+      atualizarTempo();
+      document.getElementById("estado").textContent = "Pronto para começar";
+      document.getElementById("modo").textContent = "";
+    }
+
+    atualizarTempo();
+  </script>
+</body>
+</html>
